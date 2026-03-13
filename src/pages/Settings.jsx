@@ -105,7 +105,7 @@ export default function Settings() {
             Incoming messages receive karne ke liye apne Node.js backend ka URL register karo Meta mein:
           </div>
           {[
-            { label: 'Webhook URL', value: `${(typeof import.meta !== 'undefined' ? import.meta.env.VITE_API_BASE_URL : undefined) || process.env.REACT_APP_API_BASE_URL || 'https://communication.edulab.in'}/api/v2/whatsapp/webhook` },
+            { label: 'Webhook URL', value: `${import.meta.env.VITE_API_BASE_URL}/api/v2/whatsapp/webhook` },
             { label: 'Verify Token', value: 'EdulabMedia@12345' },
             { label: 'Subscribe Fields', value: 'messages, message_deliveries, message_reads' },
           ].map((f, i) => (

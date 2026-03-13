@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 
 export default ({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const apiBase = env.VITE_API_BASE_URL || 'https://communication.edulab.in';
+  const apiBase = env.REACT_APP_API_BASE_URL || 'https://communication.edulab.in';
 
   return defineConfig({
     plugins: [react()],
