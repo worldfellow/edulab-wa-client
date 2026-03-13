@@ -96,13 +96,14 @@ export default function Login() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} autoComplete="off">
           {isRegister && (
             <div>
               <label style={{ display: 'block', fontSize: '12px', color: '#71717a', marginBottom: '6px', marginLeft: '4px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Full Name</label>
               <input 
                 type="text" 
                 placeholder="John Doe" 
+                autoComplete="off"
                 style={fieldStyle}
                 value={form.name}
                 onChange={e => setForm({...form, name: e.target.value})}
@@ -116,6 +117,7 @@ export default function Login() {
             <input 
               type="email" 
               placeholder="name@company.com" 
+              autoComplete="off"
               style={fieldStyle}
               value={form.email}
               onChange={e => setForm({...form, email: e.target.value})}
@@ -128,6 +130,7 @@ export default function Login() {
             <input 
               type="password" 
               placeholder="••••••••" 
+              autoComplete="new-password"
               style={fieldStyle}
               value={form.password}
               onChange={e => setForm({...form, password: e.target.value})}

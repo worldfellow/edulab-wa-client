@@ -6,18 +6,18 @@
 import axios from 'axios';
 
 // ⚠️  In production: store these in .env file
-// REACT_APP_WA_TOKEN=your_token
-// REACT_APP_WA_PHONE_ID=your_phone_number_id
-// REACT_APP_WA_BUSINESS_ID=your_business_account_id
+// VITE_WA_TOKEN=your_token
+// VITE_WA_PHONE_ID=your_phone_number_id
+// VITE_WA_BUSINESS_ID=your_business_account_id
 
 const WA_API_VERSION = 'v19.0';
 const BASE_URL = `https://graph.facebook.com/${WA_API_VERSION}`;
 // Backend URL for custom dashboard APIs
-const BACKEND_URL = 'http://localhost:3000';
+const BACKEND_URL = (typeof import.meta !== 'undefined' ? import.meta.env.VITE_API_BASE_URL : undefined) || process.env.REACT_APP_API_BASE_URL || 'https://communication.edulab.in';
 
-const getToken = () => process.env.REACT_APP_WA_TOKEN || localStorage.getItem('wa_token') || '';
-const getPhoneId = () => process.env.REACT_APP_WA_PHONE_ID || localStorage.getItem('wa_phone_id') || '';
-const getBusinessId = () => process.env.REACT_APP_WA_BUSINESS_ID || localStorage.getItem('wa_business_id') || '';
+const getToken = () => (typeof import.meta !== 'undefined' ? import.meta.env.VITE_WA_TOKEN : undefined) || process.env.REACT_APP_WA_TOKEN || localStorage.getItem('wa_token') || '';
+const getPhoneId = () => (typeof import.meta !== 'undefined' ? import.meta.env.VITE_WA_PHONE_ID : undefined) || process.env.REACT_APP_WA_PHONE_ID || localStorage.getItem('wa_phone_id') || '';
+const getBusinessId = () => (typeof import.meta !== 'undefined' ? import.meta.env.VITE_WA_BUSINESS_ID : undefined) || process.env.REACT_APP_WA_BUSINESS_ID || localStorage.getItem('wa_business_id') || '';
 
 const waClient = axios.create({ baseURL: BASE_URL });
 waClient.interceptors.request.use(cfg => {

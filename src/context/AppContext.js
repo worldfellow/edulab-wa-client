@@ -71,12 +71,22 @@ export const AppProvider = ({ children }) => {
     setLoading(true);
     try {
       const data = await authApi.login(email, password);
-      localStorage.setItem('wa_user', JSON.stringify(data.user));
-      localStorage.setItem('wa_token_v2', data.tokens.access.token);
-      localStorage.setItem('wa_refresh_token', data.tokens.refresh.token);
-      setUser(data.user);
-      setToken(data.tokens.access.token);
-      setRefreshToken(data.tokens.refresh.token);
+      // Normalize response shape (some backends wrap in data or return tokens differently)
+      const user = data.user || data.data?.user || data?.userData || null;
+      const accessToken = data.tokens?.access?.token || data.data?.tokens?.access?.token || data.accessToken || data.token || '';
+      const refreshToken = data.tokens?.refresh?.token || data.data?.tokens?.refresh?.token || data.refreshToken || '';
+
+      if (!user || !accessToken) {
+        toast.error('Login failed: invalid response from server');
+        return false;
+      }
+
+      localStorage.setItem('wa_user', JSON.stringify(user));
+      localStorage.setItem('wa_token_v2', accessToken);
+      localStorage.setItem('wa_refresh_token', refreshToken);
+      setUser(user);
+      setToken(accessToken);
+      setRefreshToken(refreshToken);
       toast.success('Welcome back!');
       return true;
     } catch (err) {
@@ -91,12 +101,21 @@ export const AppProvider = ({ children }) => {
     setLoading(true);
     try {
       const data = await authApi.register(name, email, password);
-      localStorage.setItem('wa_user', JSON.stringify(data.user));
-      localStorage.setItem('wa_token_v2', data.tokens.access.token);
-      localStorage.setItem('wa_refresh_token', data.tokens.refresh.token);
-      setUser(data.user);
-      setToken(data.tokens.access.token);
-      setRefreshToken(data.tokens.refresh.token);
+      const user = data.user || data.data?.user || data?.userData || null;
+      const accessToken = data.tokens?.access?.token || data.data?.tokens?.access?.token || data.accessToken || data.token || '';
+      const refreshToken = data.tokens?.refresh?.token || data.data?.tokens?.refresh?.token || data.refreshToken || '';
+
+      if (!user || !accessToken) {
+        toast.error('Registration failed: invalid response from server');
+        return false;
+      }
+
+      localStorage.setItem('wa_user', JSON.stringify(user));
+      localStorage.setItem('wa_token_v2', accessToken);
+      localStorage.setItem('wa_refresh_token', refreshToken);
+      setUser(user);
+      setToken(accessToken);
+      setRefreshToken(refreshToken);
       toast.success('Registration successful!');
       return true;
     } catch (err) {
